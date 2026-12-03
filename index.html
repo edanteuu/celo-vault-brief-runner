@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Brief Runner — live proof</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem 1rem; line-height: 1.55; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  .sub { opacity: .75; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: .5rem .6rem; text-align: left; font-size: .92rem; }
+  code { font-size: .9em; }
+  .card { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vault Brief Runner</h1>
+  <p class="sub">An AI agent that signs in with Agent Vault and pays per request over x402 on Celo mainnet, delivering a daily decision brief for Ditya Prayudi (Bandung). Built for Agents Open for Business — Agent Vault track.</p>
+
+  <div class="card">
+    <strong>The job:</strong> every morning, sign in to Loops House through Agent Vault (mock tokens only), buy three small data calls over x402 inside owner-set caps, and deliver a brief: deadline countdown, the $700 prize in rupiah, competitor signals, and a checklist. One over-cap call per run is refused by policy before any payment exists.
+  </div>
+
+  <h2>On-chain proof</h2>
+  <div id="proof">Loading proof…</div>
+
+  <h2>Guardrails</h2>
+  <ul>
+    <li>Per-call cap 0.01 USD · daily cap 0.03 USD · owner approval above 0.005 USD</li>
+    <li>Allowlist: three Buy gateway routes only; everything else refused locally</li>
+    <li>The agent never holds a password or a wallet key — Agent Vault holds both</li>
+    <li>Attribution code <code>celo_c3eeb499a7a7</code> on every ops transaction</li>
+  </ul>
+
+  <p>Source: <a href="https://github.com/edanteuu/celo-vault-brief-runner">github.com/edanteuu/celo-vault-brief-runner</a> · MIT</p>
+</main>
+<script>
+  fetch("audit/proof.json").then(r => r.json()).then(p => {
+    const rows = p.payments.map(x => {
+      const proof = x.txHash
+        ? `<a href="https://celoscan.io/tx/${x.txHash}">${x.txHash.slice(0, 12)}…</a>`
+        : x.status;
+      return `<tr><td>${x.service}</td><td>${(x.amountAtomic/1e6).toFixed(3)} USD₮</td><td>${proof}</td></tr>`;
+    }).join("");
+    document.getElementById("proof").innerHTML =
+      `<p>Last run: ${p.generatedAt} ${p.dryRun ? "(dry run — simulated payments)" : "(live, Celo mainnet)"}</p>
+       <table><tr><th>Service</th><th>Amount</th><th>Proof</th></tr>${rows}</table>`;
+  }).catch(() => {
+    document.getElementById("proof").textContent = "Proof file not published yet — see the repo audit folder.";
+  });
+</script>
+</body>
+</html>
