@@ -1,1 +1,26 @@
-{"dependencies":{"@celo/attribution-tags":"^0.7.0","viem":"^2.58.8"},"description":"Vault Brief Runner — an AI agent that signs in with Agent Vault and pays per request over x402 on Celo mainnet to deliver a daily decision brief for a named user.","engines":{"node":">=20"},"license":"MIT","name":"celo-vault-brief-runner","scripts":{"demo:dry":"node src/agent.mjs --dry-run","demo:live":"node src/agent.mjs --live","register:8004":"node src/register-8004.mjs","register:8004:dry":"node src/register-8004.mjs --dry-run","test":"node --test test/*.test.mjs","verify:tx":"node src/verify.mjs"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "@celo/attribution-tags": "^0.7.0",
+    "viem": "^2.58.8"
+  },
+  "description": "Vault Brief Runner — an AI agent that pays per request over x402 on Celo mainnet from a non-custodial Altana smart wallet under a session key, to deliver a daily decision brief for a named user.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "celo-vault-brief-runner",
+  "scripts": {
+    "demo:dry": "node src/agent.mjs --dry-run",
+    "demo:live": "node src/agent.mjs --live",
+    "register:8004": "node src/register-8004.mjs",
+    "register:8004:dry": "node src/register-8004.mjs --dry-run",
+    "test": "node --test test/*.test.mjs",
+    "verify:tx": "node src/verify.mjs",
+    "altana:check": "node src/setup-altana.mjs --check",
+    "altana:setup": "node src/setup-altana.mjs --setup",
+    "altana:test-pay": "node src/setup-altana.mjs --test-pay"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
