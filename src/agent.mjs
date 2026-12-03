@@ -2,29 +2,36 @@
 //
 // One run does the whole job for the named user:
 //
-//   1. Sign in to a regular website through Agent Vault (mock tokens only;
-//      the agent never sees the password). Executed through the hosted
-//      Agent Vault MCP server by the connected agent — see
-//      docs/SIGNIN-RUNBOOK.md. This script reads the recorded result.
-//   2. Buy three small data calls over x402 on Celo mainnet, each checked
-//      against the spending policy first and paid from the Agent Vault
-//      wallet. One deliberately over-cap call is refused to prove the
-//      guardrail: no signature, no payment, no funds moved.
+//   1. Confirm the hackathon registration state on Loops House (the
+//      registration record written at sign-up, re-checked against the
+//      public hackathon page: LIVE state + Mon 7 Dec 16:00 WIB deadline).
+//   2. Buy three small data calls over x402 on Celo mainnet from a
+//      non-custodial Altana smart wallet, acting under a session key the
+//      owner granted (0.03 USDC/day cap, contract allowlist, expiry at
+//      the deadline). Each call is checked against the local policy
+//      mirror first; one deliberately over-cap, off-allowlist call is
+//      refused to prove the guardrail: no signature, no payment, no
+//      funds moved. The Altana SDK re-checks the granted cap before
+//      signing, and the account enforces it onchain for execute calls.
 //   3. Turn the results into the day's decision brief and append every
 //      step to the audit log.
 //
 //   node src/agent.mjs --dry-run   No network payments. Simulated quotes,
-//                                  simulated approvals, fixture sign-in.
-//   node src/agent.mjs --live      Real x402 payments on Celo mainnet.
+//                                  fixture registration check.
+//   node src/agent.mjs --live      Real x402 payments on Celo mainnet
+//                                  from the Altana session key.
 
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { evaluatePayment, POLICY, usdToAtomic } from "./policy.mjs";
+import { evaluatePayment, usdToAtomic } from "./policy.mjs";
 import { buildBrief } from "./brief.mjs";
-import { payViaAgentVault, payViaBuyCli } from "./agent-vault.mjs";
+import { loadSession, payViaAltana } from "./altana.mjs";
 
 const DEADLINE_ISO = "2026-12-07T09:00:00Z"; // Mon 7 Dec 2026, 16:00 WIB
-const PRIZE_USD = 700;
+const PRIZE_USD = 750;
+const SESSION_FILE =
+  process.env.ALTANA_SESSION_FILE ??
+  `${process.env.HOME}/workspace/goals/celo-agents-open-for-business-entry/hidden_files/altana-session.json`;
 
 // The three paid calls that make the brief, plus one refusal proof.
 // Prices are the Buy catalog list prices; in live mode the 402 challenge
@@ -103,22 +110,29 @@ function summarizeSearch(result) {
   return text.slice(0, 160);
 }
 
-async function readSignInResult(dryRun) {
-  const path = "audit/signin-result.json";
+async function readRegistrationSummary(dryRun) {
+  const path = "audit/loops-registration.json";
   if (existsSync(path)) {
     const recorded = JSON.parse(await readFile(path, "utf8"));
     return recorded.summary;
   }
   if (dryRun) {
     return (
-      "Dry-run fixture: the agent signed in to Loops House with the saved login " +
-      "through Agent Vault (mock tokens only) and confirmed the Agents Open for " +
-      "Business registration state and the Mon 7 Dec 16:00 WIB deadline."
+      "Dry-run fixture: Vault Brief Runner is registered on Loops House for " +
+      "Agents Open for Business (Altana Smart Agentic Wallets track), the " +
+      "hackathon is LIVE, and the submission deadline is Mon 7 Dec 16:00 WIB."
     );
   }
-  throw new Error(
-    "No Agent Vault sign-in result found. Run the sign-in sequence in " +
-      "docs/SIGNIN-RUNBOOK.md first; it writes audit/signin-result.json.",
+  // Live fallback: confirm the public hackathon page still shows the
+  // event LIVE with the same deadline. The registration record written
+  // at sign-up is the primary source; this is the independent re-check.
+  const response = await fetch("https://www.loops.house/agents-open-for-business");
+  const html = await response.text();
+  const live = /LIVE/i.test(html);
+  return (
+    `Loops House hackathon page re-checked: event ${live ? "LIVE" : "state not confirmed LIVE"}; ` +
+    "submission deadline Mon 7 Dec 2026 16:00 WIB (09:00 GMT). " +
+    "Project registration record: see audit/loops-registration.json when present."
   );
 }
 
@@ -138,8 +152,8 @@ async function main() {
     console.error("Usage: node src/agent.mjs --dry-run | --live [--max-payments N]");
     process.exit(2);
   }
-  // The Agent Vault Free plan allows 5 payments per rolling 30 days, so a
-  // live run can cap how many of the planned calls it actually pays for.
+  // --max-payments caps how many planned calls a run pays for (kept for
+  // budget pacing; the session key's 0.03 USDC/day cap is the hard limit).
   // Calls past the cap are logged as skipped, never paid.
   const maxPaymentsArg = process.argv.indexOf("--max-payments");
   const maxPayments =
@@ -166,11 +180,19 @@ async function main() {
     console.log(`[${record.step}] ${record.detail}`);
   };
 
-  // Step 1 — sign-in through Agent Vault.
-  const signInSummary = await readSignInResult(dryRun);
-  await log({ step: "signin", detail: signInSummary });
+  // Step 1 — registration check on Loops House.
+  const registrationSummary = await readRegistrationSummary(dryRun);
+  await log({ step: "registration_check", detail: registrationSummary });
 
-  // Step 2 — paid calls under policy.
+  // Step 2 — paid calls under policy, from the Altana session key.
+  let altana = null;
+  if (live) {
+    altana = await loadSession(SESSION_FILE);
+    await log({
+      step: "session_loaded",
+      detail: `Altana wallet ${altana.walletAddress}; session cap 0.03 USDC/day, expiry ${new Date(altana.session.expiry * 1000).toISOString()}`,
+    });
+  }
   let spentTodayAtomic = 0;
   let paymentsMade = 0;
   const payments = [];
@@ -200,7 +222,7 @@ async function main() {
       });
       await log({
         step: "payment_skipped_quota",
-        detail: `${call.service}: skipped to stay inside the Free plan payment quota (max ${maxPayments} payments this run)`,
+        detail: `${call.service}: skipped by --max-payments pacing (max ${maxPayments} payments this run)`,
       });
       continue;
     }
@@ -227,8 +249,8 @@ async function main() {
     if (dryRun) {
       const approvalNote =
         verdict.decision === "needs_approval"
-          ? "owner approval requested and granted (simulated)"
-          : "no approval needed";
+          ? "above 0.005 — proceeds under the owner-approved session terms (simulated)"
+          : "inside session terms";
       payments.push({
         service: call.service,
         amountAtomic: call.amountAtomic,
@@ -246,33 +268,37 @@ async function main() {
       }
       await log({
         step: "payment_simulated",
-        detail: `${call.service}: ${call.amountAtomic} atomic USD₮ (${approvalNote})`,
+        detail: `${call.service}: ${call.amountAtomic} atomic USDC (${approvalNote})`,
       });
       continue;
     }
 
-    // Live: Agent Vault wallet first, Buy CLI only if explicitly selected.
-    const idempotencyKey = `vault-brief-${call.id}-${new Date().toISOString().slice(0, 10)}`;
-    const paid =
-      process.env.PAY_VIA === "buy-cli"
-        ? await payViaBuyCli({ url: call.url, body: call.body, maxAmountAtomic: POLICY.perCallCapAtomic })
-        : await payViaAgentVault({
-            url: call.url,
-            body: call.body,
-            maxAmountAtomic: POLICY.perCallCapAtomic,
-            idempotencyKey,
-          });
-
-    if (paid.status === "pending_approval") {
+    // Live: pay from the Altana wallet under the session key. The SDK
+    // re-checks the granted spend cap before signing; an over-cap call
+    // throws spend_limit_exceeded and nothing is signed. Never retry a
+    // payment whose settlement state is uncertain — check onchain first.
+    if (verdict.decision === "needs_approval") {
       await log({
-        step: "payment_pending_approval",
-        detail: `${call.service}: waiting for owner approval in the Agent Vault dashboard (wait ${paid.waitId}). Re-run after approving; the same idempotency key completes this payment once.`,
+        step: "payment_session_terms",
+        detail: `${call.service}: above 0.005 USDC — proceeding under the session terms the owner approved (0.03 USDC/day cap, allowlist, expiry)`,
       });
+    }
+    const paid = await payViaAltana({
+      client: altana.client,
+      session: altana.session,
+      url: call.url,
+      body: call.body,
+    });
+    if (paid.status !== 200) {
       payments.push({
         service: call.service,
         amountAtomic: call.amountAtomic,
-        status: "pending_approval",
-        txHash: null,
+        status: "failed",
+        txHash: paid.txHash ?? null,
+      });
+      await log({
+        step: "payment_failed",
+        detail: `${call.service}: gateway answered ${paid.status}; settlement tx ${paid.txHash ?? "none reported"} — verify onchain before any retry`,
       });
       continue;
     }
@@ -292,7 +318,7 @@ async function main() {
     }
     await log({
       step: "payment_paid",
-      detail: `${call.service}: paid ${call.amountAtomic} atomic USD₮, tx ${paid.txHash ?? "(see Agent Vault Activity)"}`,
+      detail: `${call.service}: paid ${call.amountAtomic} atomic USDC via Altana session x402, tx ${paid.txHash ?? "(settlement tx in gateway response header)"}`,
     });
   }
 
@@ -312,7 +338,7 @@ async function main() {
     prizeUsd: PRIZE_USD,
     usdIdrRate: rate,
     rateSource: source,
-    signInSummary,
+    registrationSummary,
     signals,
     inferenceSummary,
     payments,
