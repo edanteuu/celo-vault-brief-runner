@@ -1,0 +1,11 @@
+{
+  "agentId": "10228",
+  "txHash": "0x6a9366e4e6eaef7cf188aee64b105db4f2cb71c758e3d23cbbb37fcf0ab1b87e",
+  "explorer": "https://celoscan.io/tx/0x6a9366e4e6eaef7cf188aee64b105db4f2cb71c758e3d23cbbb37fcf0ab1b87e",
+  "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "agentURI": "https://raw.githubusercontent.com/edanteuu/celo-vault-brief-runner/main/agent.json",
+  "attributionCode": "celo_79cd9c0cb120",
+  "repoCode": "celo_c3eeb499a7a7",
+  "owner": "0x339AFf03f228558233803ceD773712814c627673",
+  "registeredAt": "2026-12-03T12:43:06.216Z"
+}
