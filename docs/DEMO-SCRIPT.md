@@ -34,7 +34,7 @@ Show: the payment lines with tx hashes in the terminal output.
 **1:30–1:50 — Proof anyone can verify.**
 Open Celoscan for one payment tx (Success, sender = the Altana wallet),
 then the ERC-8004 registration tx, then run `npm run verify:tx` on it:
-"celo_c3eeb499a7a7 — the attribution tag proves this transaction came
+"celo_79cd9c0cb120 — the attribution tag proves this transaction came
 from this app."
 Show: 8004scan agent page. Then revoke the session on camera:
 "And when the job ends, one transaction ends the agent's authority."
