@@ -44,6 +44,8 @@ test("brief shows prize in rupiah, payments, and refusals", () => {
   assert.match(brief, /Total paid this run: \*\*0\.01 USDC\*\*/);
 });
 
-test("attribution code derives from the repo slug as asserted in code", () => {
+test("repo-derived secondary attribution code matches the slug derivation", () => {
+  // Primary tagging code is the Loops House enrollment tag celo_79cd9c0cb120
+  // (asserted in src/register-8004.mjs); the repo-derived code rides along.
   assert.equal(codeFromRepo("edanteuu/celo-vault-brief-runner"), "celo_c3eeb499a7a7");
 });
