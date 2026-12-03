@@ -25,10 +25,10 @@ test("brief shows prize in rupiah, payments, and refusals", () => {
   const brief = buildBrief({
     dateLabel: "Thursday, 4 Dec 2026 (WIB)",
     deadlineIso: "2026-12-07T09:00:00Z",
-    prizeUsd: 700,
+    prizeUsd: 750,
     usdIdrRate: 16650,
     rateSource: "test",
-    signInSummary: "Signed in through Agent Vault.",
+    registrationSummary: "Registration confirmed on Loops House.",
     signals: ["Signal one"],
     inferenceSummary: "Summary text.",
     payments: [
@@ -38,10 +38,10 @@ test("brief shows prize in rupiah, payments, and refusals", () => {
     nextActions: ["Submit before the deadline"],
     now: new Date("2026-12-04T00:00:00Z"),
   });
-  assert.match(brief, /11\.655\.000/);
+  assert.match(brief, /12\.487\.500/);
   assert.match(brief, /celoscan\.io\/tx\/0xabab/);
   assert.match(brief, /Refused by policy: \*\*1\*\*/);
-  assert.match(brief, /Total paid this run: \*\*0\.01 USD₮\*\*/);
+  assert.match(brief, /Total paid this run: \*\*0\.01 USDC\*\*/);
 });
 
 test("attribution code derives from the repo slug as asserted in code", () => {
