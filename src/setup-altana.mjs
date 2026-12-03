@@ -14,13 +14,11 @@ import { readFile, writeFile, chmod } from "node:fs/promises";
 import { createPublicClient, http, formatEther } from "viem";
 import { celo } from "viem/chains";
 import {
-  createClient,
-  CELO,
   signerFromPrivateKey,
   serializeSession,
 } from "@altananetwork/sdk";
 import { generatePrivateKey } from "viem/accounts";
-import { CELO_USDC, sessionTerms, loadSession, payViaAltana } from "./altana.mjs";
+import { CELO_USDC, sessionTerms, loadSession, payViaAltana, altanaClient } from "./altana.mjs";
 
 const OPS_FILE =
   process.env.OPS_WALLET_FILE ??
@@ -41,7 +39,7 @@ const erc20Balance = (token, owner) =>
 const mode = process.argv[2] ?? "--check";
 const ops = JSON.parse(await readFile(OPS_FILE, "utf8"));
 const admin = signerFromPrivateKey(ops.privateKey);
-const client = createClient({ chains: [CELO] });
+const client = altanaClient();
 const wallet = await client.createWallet({ signer: admin });
 console.log("Altana wallet (counterfactual):", wallet.address);
 
@@ -62,19 +60,24 @@ if (mode === "--setup") {
   const sessionKey = generatePrivateKey();
   const sessionSigner = signerFromPrivateKey(sessionKey);
   const terms = sessionTerms();
-  // Quote the grant first: the relay charges registration fees from the
-  // wallet. Refuse to grant if the quote exceeds the working balance.
-  if (typeof client.quoteGrantSession === "function") {
-    const quote = await client.quoteGrantSession({
-      wallet,
-      signer: admin,
-      sessionSigner,
-      permissions: terms.permissions,
-      expiry: terms.expiry,
-      x402Tokens: terms.x402Tokens,
-      feeToken: [CELO_USDC],
-    });
-    console.log("grant quote:", JSON.stringify(quote, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
+  // Quote the grant first. A first grant registers two keys in the
+  // KeyStore (the admin root key and the session key); each registration
+  // carries a CELO fee the wallet must hold at inclusion. Refuse to
+  // grant when any quoted balance is insufficient.
+  const quote = await client.quoteGrantSession({
+    wallet,
+    signer: admin,
+    sessionSigner,
+    permissions: terms.permissions,
+    expiry: terms.expiry,
+    x402Tokens: terms.x402Tokens,
+    feeToken: [CELO_USDC],
+  });
+  console.log("grant quote:", JSON.stringify(quote, (_, v) => (typeof v === "bigint" ? v.toString() : v)));
+  const short = quote.balances.filter((b) => !b.sufficient);
+  if (short.length > 0) {
+    const lines = short.map((b) => `${b.symbol} on chain ${b.chainId}: have ${b.balance}, need ${b.needed}`).join("; ");
+    throw new Error(`Grant quote exceeds the working balance (${lines}). Refusing to grant; fund the wallet first.`);
   }
   const result = await client.grantSession({
     wallet,
@@ -83,6 +86,7 @@ if (mode === "--setup") {
     permissions: terms.permissions,
     expiry: terms.expiry,
     x402Tokens: terms.x402Tokens,
+    feeToken: [CELO_USDC],
   });
   console.log("grant status:", result.status, "tx:", result.transactionHash ?? "");
   for (const leg of result.legs ?? []) {

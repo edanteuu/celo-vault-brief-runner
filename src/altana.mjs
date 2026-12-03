@@ -23,6 +23,16 @@ import {
   PERMIT2_ADDRESS,
 } from "@altananetwork/sdk";
 
+export const APP_CODES = ["celo_79cd9c0cb120", "celo_c3eeb499a7a7"]; // Loops House code + repo code (ERC-8021)
+
+export function altanaClient() {
+  // appCode tags every SDK transaction with our ERC-8021 codes after
+  // "altana". agentIdentity is off: this wallet already holds ERC-8004
+  // agent #10228, and the SDK's automatic registration would mint a
+  // duplicate identity for the same address.
+  return createClient({ chains: [CELO], appCode: APP_CODES, agentIdentity: false });
+}
+
 export const CELO_USDC = "0xcebA9300f2b948710d2653dD7B07f33A8B32118C";
 export const CELO_USDT = "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e";
 export const SESSION_EXPIRY_ISO = "2026-12-07T09:00:00Z"; // Mon 7 Dec, 16:00 WIB
@@ -41,7 +51,7 @@ export function sessionTerms() {
 
 export async function loadSession(sessionFile) {
   const raw = JSON.parse(await readFile(sessionFile, "utf8"));
-  const client = createClient({ chains: [CELO] });
+  const client = altanaClient();
   const session = deserializeSession(raw.serialized, signerFromPrivateKey(raw.sessionPrivateKey));
   return { client, session, walletAddress: session.walletAddress };
 }
