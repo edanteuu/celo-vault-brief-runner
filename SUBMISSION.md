@@ -46,13 +46,14 @@ in rupiah at a live rate, signals, and a checklist. He used the briefs on
 
 ## Proof
 
+- Loops House project: https://www.loops.house/explore-projects/vault-brief-runner-0a3f1 (submitted 3 Dec 2026; on-chain checker: "Tag seen on-chain", "ERC-8004 identity registered")
 - Repo: https://github.com/edanteuu/celo-vault-brief-runner
 - Proof page: https://edanteuu.github.io/celo-vault-brief-runner/
-- ERC-8004 agent: _ID + tx (audit/erc8004.json)_
+- ERC-8004 agent: #10228 — tx 0x6a9366e4e6eaef7cf188aee64b105db4f2cb71c758e3d23cbbb37fcf0ab1b87e (audit/erc8004.json)
 - Altana wallet + session grant tx: _docs/PROOF.md_
-- Attribution code: `celo_c3eeb499a7a7` (verify: `npm run verify:tx -- <hash>`)
+- Attribution code: `celo_79cd9c0cb120` (verify: `npm run verify:tx -- <hash>`)
 - Payment txs: _list from audit/proof.json_
-- Demo video: _YouTube link_
+- Demo video: https://edanteuu.github.io/celo-vault-brief-runner/demo.mp4 (84s captioned walkthrough; YouTube upload pending channel verification/daily-limit reset — live-proof cut replaces this before final submit)
 
 ## Where the users and volume came from
 

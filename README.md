@@ -6,7 +6,7 @@ Built for **Agents Open for Business** (Loops House), track **Altana Smart Agent
 
 - Live proof page: https://edanteuu.github.io/celo-vault-brief-runner/
 - ERC-8004 agent: see `audit/erc8004.json` (registered on Celo mainnet)
-- Attribution code: `celo_c3eeb499a7a7` (derived from this repo slug, asserted in code)
+- Attribution code: `celo_79cd9c0cb120` (assigned by Loops House at enrollment, asserted in code; repo-derived code tagged alongside)
 
 ## The named user and the real job
 
@@ -79,7 +79,7 @@ faucet (0.25 CELO). **Builder capital spent: $0.**
 | Item | Evidence |
 |---|---|
 | ERC-8004 registration | `audit/erc8004.json` — agent ID, tx hash, Celoscan link |
-| Attribution tag | `npm run verify:tx -- <hash>` decodes `celo_c3eeb499a7a7` from the tx |
+| Attribution tag | `npm run verify:tx -- <hash>` decodes `celo_79cd9c0cb120` from the tx |
 | Session grant | Grant tx + terms in `docs/PROOF.md` (cap, allowlist, expiry, key hash) |
 | x402 payments | `audit/proof.json` + the proof page (tx hash per payment) |
 | Registration check | `audit/loops-registration.json` + dated briefs in `briefs/` |
@@ -134,7 +134,7 @@ npm run register:8004       # register with attribution tag, writes audit/erc800
                                            inference)     + Celoscan proof
 
    ERC-8004 Identity Registry: agent identity, x402Support=true
-   ERC-8021 attribution: celo_c3eeb499a7a7 on every ops transaction
+   ERC-8021 attribution: celo_79cd9c0cb120 on every ops transaction
 ```
 
 ## Repo map

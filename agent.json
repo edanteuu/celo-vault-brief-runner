@@ -2,7 +2,12 @@
   "active": true,
   "description": "An AI agent that pays per request over x402 on Celo mainnet from a non-custodial Altana smart wallet, acting under a session key with an onchain spend cap, contract allowlist and expiry, to deliver a daily decision brief for its named user.",
   "name": "Vault Brief Runner",
-  "registrations": [],
+  "registrations": [
+    {
+      "agentId": 10228,
+      "agentRegistry": "eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
   "services": [
     {
       "endpoint": "https://edanteuu.github.io/celo-vault-brief-runner/",
