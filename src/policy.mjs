@@ -1,12 +1,13 @@
 // Vault Brief Runner — spending policy.
 //
-// This module is the agent-side mirror of the limits the owner sets on the
-// Agent Vault agent card. The agent evaluates every planned payment here
-// BEFORE asking Agent Vault to pay, so an over-cap or off-allowlist call is
-// refused locally and never reaches the wallet. Agent Vault then enforces
-// the same limits a second time at payment time (per-payment cap, rolling
-// caps, merchant rules, approval amount), so a compromised agent still
-// cannot spend past them.
+// This module is the agent-side mirror of the session key the wallet owner
+// granted on the Altana smart wallet (daily spend cap, contract allowlist,
+// expiry — enforced by the account onchain for execute calls and by the
+// Altana SDK before it signs an x402 authorization). The agent evaluates
+// every planned payment here BEFORE paying, so an over-cap or
+// off-allowlist call is refused locally and never reaches the wallet; the
+// session key then enforces the same limits a second time at payment
+// time, so a compromised agent still cannot spend past them.
 //
 // All money is handled in atomic 6-decimal units (1 USD = 1_000_000), the
 // same units the x402 402 challenge quotes, to avoid float drift.
@@ -16,12 +17,14 @@ export const POLICY = Object.freeze({
   perCallCapAtomic: 10_000,
   // Hard ceiling for all paid calls in one run day: 0.03 USD.
   dailyCapAtomic: 30_000,
-  // Calls above 0.005 USD need the owner's approval first. Mirrors the
-  // agent card's "Asks you above" amount in the Agent Vault dashboard.
+  // Calls above 0.005 USD are flagged so the run log shows they proceeded
+  // under the session terms the owner approved once (cap + allowlist +
+  // expiry), rather than silently.
   approvalAboveAtomic: 5_000,
-  // The Agent Vault wallet pays in USD₮ on Celo mainnet (funded from the
-  // hackathon faucet). USDC / USA₮ are equally supported by the wallet.
-  token: "USDT",
+  // The Altana wallet pays in USDC on Celo mainnet (swapped from the
+  // hackathon USD₮ faucet; Circle USDC verifies ERC-1271 smart-wallet
+  // signatures, which the session-key x402 rail needs).
+  token: "USDC",
   network: "celo",
   chainId: 42220,
   // Only these Buy gateway routes may ever be paid. Everything else is
