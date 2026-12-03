@@ -47,6 +47,22 @@ stored outside the repo with mode 600 and is never committed or printed.
 The admin key stays with the wallet owner; the agent process only ever
 loads the session key.
 
+Every SDK transaction carries the ERC-8021 codes `altana`,
+`celo_79cd9c0cb120` and `celo_c3eeb499a7a7` (client `appCode`), so
+grant, payment and revoke transactions are attributable onchain. The
+SDK's automatic ERC-8004 registration is disabled (`agentIdentity:
+false`): this wallet already holds agent #10228.
+
+### Grant cost note (measured 3 Dec 2026)
+
+A first grant registers two KeyStore keys (admin root + session). The
+controller fee is $0.50 per key in CELO (`getRegistrationFeeInWei()`),
+9.1726 CELO per key at the $0.05451 feed price, so the wallet must
+hold 20.1798 CELO (fee × 110% × 2, excess refunded) at inclusion. The
+setup script quotes first and refuses to grant while any quoted
+balance is insufficient; relay fees themselves are paid in USDC
+(`feeToken`).
+
 ## Payment rail notes
 
 - `fetchWithX402` prefers the EIP-3009 rail here: Circle USDC on Celo

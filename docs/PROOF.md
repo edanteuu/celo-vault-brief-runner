@@ -7,7 +7,7 @@ link or a file behind it.
 | # | Claim | Where to verify |
 |---|---|---|
 | 1 | Agent registered on ERC-8004 (required, every track) | `audit/erc8004.json`: agent ID + tx; 8004scan.io agent page |
-| 2 | Attribution tag on ops transactions | `npm run verify:tx -- <hash>` → `celo_c3eeb499a7a7`; code asserted in `src/register-8004.mjs` |
+| 2 | Attribution tag on ops transactions | `npm run verify:tx -- <hash>` → `celo_79cd9c0cb120`; code asserted in `src/register-8004.mjs` |
 | 3 | Agent acts from a non-custodial Altana smart wallet | Wallet address below; Celoscan shows the account + Keystore registration |
 | 4 | Session key granted by the owner with cap + allowlist + expiry | Grant tx below; terms in `docs/ALTANA-SESSION.md`; `getKey` on the account with the key hash |
 | 5 | x402 payments settled on Celo mainnet | `audit/proof.json`: one Celoscan tx per paid call, all Success |
@@ -22,11 +22,27 @@ link or a file behind it.
 
 ## Live values
 
-- ERC-8004 agent ID: _pending registration_
-- Registration tx: _pending_
-- Altana wallet: _pending setup_
-- Session grant tx: _pending_
-- Session key hash: _pending_
-- Payment txs: _pending live run_
+- ERC-8004 agent ID: 10228 (tx 0x6a9366e4e6eaef7cf188aee64b105db4f2cb71c758e3d23cbbb37fcf0ab1b87e, attribution celo_79cd9c0cb120 verified on-chain)
+- Registration tx: 0x6a9366e4e6eaef7cf188aee64b105db4f2cb71c758e3d23cbbb37fcf0ab1b87e (Success)
+- USD₮ → USDC swap: 0.09 USD₮ → 0.089928 USDC via the direct Uniswap V3 USDT/USDC 0.01% pool `0x1a810e0B6c2dd5629AFa2f0c898b9512C6F78846`; approve tx 0x7143a55edd236e3fe487a247501a32a0065700c44216acd34d0c7181668ccf59, swap tx 0x06770aef7c894686d8a0eb026acdd21a81b0557145c862582239b7a975df8b1b (both Success, attribution verified; `audit/swap.json`)
+- Altana wallet: 0x339AFf03f228558233803ceD773712814c627673 (counterfactual smart account, same address as the admin key; holds 0.089928 USDC + 0.134 CELO after the swap)
+- Session grant tx: _blocked 3 Dec 2026 — see note below_
+- Session key hash: _pending grant_
+- Payment txs: _pending grant_
 - Revoke tx: _pending submission_
-- Demo video: _pending recording_
+- Demo video: recorded (84s, captioned); public upload pending
+
+### Altana grant blocker (3 Dec 2026)
+
+`quoteGrantSession` prices a first grant at two KeyStore registrations
+(the admin root key plus the session key). The KeyStore controller
+(`0x47bA5fc2A5b0CcB24BA3fAC9D4B59400eE9fd1D6`) charges a $0.50 fee per
+key, converted through the Chainlink CELO/USD feed ($0.05451 at quote
+time): 9.1726 CELO per key, sent with 10% headroom (excess refunded),
+so the wallet must hold 20.1798 CELO at inclusion. The faucet-funded
+wallet holds 0.134 CELO. `register: false` still requires the root-key
+registration (10.0899 CELO) and would leave the session invisible to
+KeyStore readers. The grant therefore waits on CELO funding of the
+ops wallet; the setup script refuses to grant while the quote exceeds
+the working balance. All other setup steps (ERC-8004, swap, terms,
+attribution) are complete and verified above.
