@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-03T01:57:05.850Z",
+  "dryRun": true,
+  "deadline": "2026-12-07T09:00:00Z",
+  "payments": [
+    {
+      "service": "Chainstack Celo RPC (batched)",
+      "amountAtomic": 10000,
+      "status": "simulated_paid",
+      "txHash": null
+    },
+    {
+      "service": "Reddit posts search",
+      "amountAtomic": 5000,
+      "status": "simulated_paid",
+      "txHash": null
+    },
+    {
+      "service": "Cencori inference (one completion)",
+      "amountAtomic": 10000,
+      "status": "simulated_paid",
+      "txHash": null
+    },
+    {
+      "service": "LinkedIn company posts (refusal proof)",
+      "amountAtomic": 23000,
+      "status": "refused",
+      "reasons": [
+        "route is not on the allowlist",
+        "amount 0.023 USD exceeds the per-call cap 0.01 USD",
+        "daily total would reach 0.048 USD, above the daily cap 0.03 USD"
+      ]
+    }
+  ],
+  "auditSteps": [
+    "signin",
+    "payment_simulated",
+    "payment_simulated",
+    "payment_simulated",
+    "payment_refused",
+    "brief_written"
+  ]
+}
