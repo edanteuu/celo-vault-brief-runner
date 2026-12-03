@@ -19,10 +19,10 @@
 <body>
 <main>
   <h1>Vault Brief Runner</h1>
-  <p class="sub">An AI agent that signs in with Agent Vault and pays per request over x402 on Celo mainnet, delivering a daily decision brief for Ditya Prayudi (Bandung). Built for Agents Open for Business — Agent Vault track.</p>
+  <p class="sub">An AI agent that pays per request over x402 on Celo mainnet from a non-custodial Altana smart wallet, under a session key its owner granted — delivering a daily decision brief for Ditya Prayudi (Bandung). Built for Agents Open for Business — Altana Smart Agentic Wallets track.</p>
 
   <div class="card">
-    <strong>The job:</strong> every morning, sign in to Loops House through Agent Vault (mock tokens only), buy three small data calls over x402 inside owner-set caps, and deliver a brief: deadline countdown, the $700 prize in rupiah, competitor signals, and a checklist. One over-cap call per run is refused by policy before any payment exists.
+    <strong>The job:</strong> every morning, confirm the Loops House registration state, buy three small data calls over x402 inside the session key's cap, and deliver a brief: deadline countdown, the $750 prize in rupiah, competitor signals, and a checklist. One over-cap, off-allowlist call per run is refused by policy before any payment exists.
   </div>
 
   <h2>On-chain proof</h2>
@@ -30,9 +30,9 @@
 
   <h2>Guardrails</h2>
   <ul>
-    <li>Per-call cap 0.01 USD · daily cap 0.03 USD · owner approval above 0.005 USD</li>
-    <li>Allowlist: three Buy gateway routes only; everything else refused locally</li>
-    <li>The agent never holds a password or a wallet key — Agent Vault holds both</li>
+    <li>Session key: 0.03 USDC/day spend cap · USDC + Permit2 contract allowlist · expiry at the deadline · revocable in one transaction</li>
+    <li>Policy mirror: per-call cap 0.01 USD · daily cap 0.03 USD · three Buy gateway routes only; everything else refused locally</li>
+    <li>The agent never holds the admin key — it acts only inside the authority the owner granted, and the wallet holds only its working balance</li>
     <li>Attribution code <code>celo_c3eeb499a7a7</code> on every ops transaction</li>
   </ul>
 
@@ -44,7 +44,7 @@
       const proof = x.txHash
         ? `<a href="https://celoscan.io/tx/${x.txHash}">${x.txHash.slice(0, 12)}…</a>`
         : x.status;
-      return `<tr><td>${x.service}</td><td>${(x.amountAtomic/1e6).toFixed(3)} USD₮</td><td>${proof}</td></tr>`;
+      return `<tr><td>${x.service}</td><td>${(x.amountAtomic/1e6).toFixed(3)} USDC</td><td>${proof}</td></tr>`;
     }).join("");
     document.getElementById("proof").innerHTML =
       `<p>Last run: ${p.generatedAt} ${p.dryRun ? "(dry run — simulated payments)" : "(live, Celo mainnet)"}</p>
