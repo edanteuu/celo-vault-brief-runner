@@ -3,9 +3,11 @@
 // Registers the agent in the ERC-8004 Identity Registry
 // (0x8004A169FB4a3325136EB29fA0ceB6D2e539a432) with an agentURI pointing
 // at agent.json in this repo. The transaction carries the ERC-8021
-// attribution suffix derived from the repo slug, asserted against the
-// known value before anything is sent — a wrong code tags transactions
-// that credit nobody, and nothing on-chain would warn us.
+// attribution suffix assigned by Loops House at enrollment
+// (celo_79cd9c0cb120), asserted against the known value before anything
+// is sent — a wrong code tags transactions that credit nobody, and
+// nothing on-chain would warn us. The repo-derived code is tagged
+// alongside it as a secondary code.
 //
 // The agent ID is read from the Registered event on the receipt, never
 // from the simulated return value (anyone registering first changes it).
@@ -27,7 +29,8 @@ import { codeFromRepo, withAttribution } from "@celo/attribution-tags";
 
 const IDENTITY_REGISTRY = "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432";
 const REPO_SLUG = "edanteuu/celo-vault-brief-runner";
-const EXPECTED_CODE = "celo_c3eeb499a7a7"; // sha256(REPO_SLUG)[0:12]
+const EXPECTED_CODE = "celo_79cd9c0cb120"; // assigned by Loops House at enrollment (3 Dec 2026)
+const REPO_CODE = "celo_c3eeb499a7a7"; // sha256(REPO_SLUG)[0:12], tagged as secondary code
 const AGENT_URI =
   "https://raw.githubusercontent.com/edanteuu/celo-vault-brief-runner/main/agent.json";
 
@@ -53,14 +56,20 @@ const IDENTITY_ABI = [
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
 
-  const code = process.env.ATTRIBUTION_CODE || codeFromRepo(REPO_SLUG);
+  const code = process.env.ATTRIBUTION_CODE || EXPECTED_CODE;
   if (code !== EXPECTED_CODE) {
     throw new Error(
-      `Attribution code mismatch: derived ${code}, expected ${EXPECTED_CODE} for ${REPO_SLUG}. ` +
+      `Attribution code mismatch: using ${code}, expected Loops House code ${EXPECTED_CODE}. ` +
         "Refusing to send a transaction that would credit nobody.",
     );
   }
-  console.log(`Attribution code verified: ${code}`);
+  const repoCode = codeFromRepo(REPO_SLUG);
+  if (repoCode !== REPO_CODE) {
+    throw new Error(
+      `Repo-derived code mismatch: derived ${repoCode}, expected ${REPO_CODE} for ${REPO_SLUG}.`,
+    );
+  }
+  console.log(`Attribution code verified: ${code} (secondary repo code ${repoCode})`);
 
   const publicClient = createPublicClient({ chain: celo, transport: http() });
 
@@ -90,7 +99,7 @@ async function main() {
     account,
     chain: celo,
     transport: http(),
-  }).extend(withAttribution(code));
+  }).extend(withAttribution([code, repoCode]));
 
   const txHash = await walletClient.writeContract({
     address: IDENTITY_REGISTRY,
@@ -119,6 +128,7 @@ async function main() {
     registry: IDENTITY_REGISTRY,
     agentURI: AGENT_URI,
     attributionCode: code,
+    repoCode,
     owner: account.address,
     registeredAt: new Date().toISOString(),
   };

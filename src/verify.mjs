@@ -29,8 +29,8 @@ async function main() {
     process.exit(1);
   }
   console.log(`Attribution codes: ${attribution.codes.join(", ")} (schema ${attribution.schemaId})`);
-  if (!attribution.codes.includes("celo_c3eeb499a7a7")) {
-    console.log("Warning: this tx does not carry the Vault Brief Runner code celo_c3eeb499a7a7");
+  if (!attribution.codes.includes("celo_79cd9c0cb120")) {
+    console.log("Warning: this tx does not carry the Vault Brief Runner code celo_79cd9c0cb120");
     process.exit(1);
   }
   console.log("Attribution verified for Vault Brief Runner.");
