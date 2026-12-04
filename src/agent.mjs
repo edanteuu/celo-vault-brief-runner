@@ -348,6 +348,7 @@ async function main() {
       "Record the 2-minute demo if the flow changed",
       "Submit on Loops House before Mon 7 Dec 16:00 WIB",
     ],
+    dryRun,
     now,
   });
 
