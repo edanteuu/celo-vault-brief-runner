@@ -1,0 +1,79 @@
+{
+  "quotedAt": "2026-12-04T02:29:22.285Z",
+  "wallet": "0x339AFf03f228558233803ceD773712814c627673",
+  "balances": {
+    "celoWei": "134052317500000000",
+    "usdcAtomic": "89928",
+    "usdtAtomic": "10000"
+  },
+  "terms": {
+    "expiryIso": "2026-12-07T09:00:00Z",
+    "dailyCapAtomic": "30000",
+    "feeToken": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C"
+  },
+  "quoteGrantRegisterFalse": {
+    "lines": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "payer": "0x339AFf03f228558233803ceD773712814c627673",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "value": "0",
+        "needed": "0",
+        "neededFromRelay": false,
+        "reason": "Not enough CELO for the registration: needs about 9.946863 CELO, you have 0.134052 CELO. Add CELO on Celo."
+      }
+    ],
+    "balances": [
+      {
+        "chainId": 42220,
+        "address": "0x339AFf03f228558233803ceD773712814c627673",
+        "token": "0x0000000000000000000000000000000000000000",
+        "symbol": "CELO",
+        "decimals": 18,
+        "balance": "134052317500000000",
+        "needed": "0",
+        "sufficient": true
+      }
+    ],
+    "complete": false
+  },
+  "quoteGrantRegisterTrue": {
+    "lines": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "payer": "0x339AFf03f228558233803ceD773712814c627673",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "value": "9946863853295694399",
+        "needed": "9946863853295694399",
+        "neededFromRelay": false,
+        "reason": "Not enough CELO for the registration: needs about 19.893727 CELO, you have 0.134052 CELO. Add CELO on Celo."
+      }
+    ],
+    "balances": [
+      {
+        "chainId": 42220,
+        "address": "0x339AFf03f228558233803ceD773712814c627673",
+        "token": "0x0000000000000000000000000000000000000000",
+        "symbol": "CELO",
+        "decimals": 18,
+        "balance": "134052317500000000",
+        "needed": "9946863853295694399",
+        "sufficient": false
+      }
+    ],
+    "complete": false
+  },
+  "quoteExecuteAdmin": {
+    "error": "Not enough CELO for the registration: needs about 9.946863 CELO, you have 0.134052 CELO. Add CELO on Celo."
+  },
+  "verdictCeloRows": [
+    {
+      "chainId": 42220,
+      "balance": "134052317500000000",
+      "needed": "0",
+      "sufficient": true
+    }
+  ]
+}

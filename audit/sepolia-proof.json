@@ -1,0 +1,293 @@
+{
+  "chain": "celo-sepolia",
+  "chainId": 11142220,
+  "wallet": "0x339AFf03f228558233803ceD773712814c627673",
+  "agentId": "10228",
+  "steps": {
+    "faucet0": {
+      "status": "Done",
+      "beneficiary": "0x339AFf03f228558233803ceD773712814c627673",
+      "txHash": "0x9754532bf1daa69f2564405e99169ba1327402192f9ff0bf7ef311d057a02e59"
+    }
+  },
+  "feeCurrencies": {
+    "chainId": 11142220,
+    "currencies": [
+      {
+        "uid": "celo",
+        "address": "0x0000000000000000000000000000000000000000",
+        "symbol": "S-CELO",
+        "decimals": 18,
+        "nativeRate": "1000000000000000000",
+        "isNative": true
+      },
+      {
+        "uid": "eurm",
+        "address": "0xA99dC247d6b7B2E3ab48a1fEE101b83cD6aCd82a",
+        "symbol": "EURm",
+        "decimals": 18,
+        "nativeRate": "18969825114352883351",
+        "isNative": false
+      },
+      {
+        "uid": "kesm",
+        "address": "0xC7e4635651E3e3Af82b61d3E23c159438daE3BbF",
+        "symbol": "KESm",
+        "decimals": 18,
+        "nativeRate": "134423242122600461",
+        "isNative": false
+      },
+      {
+        "uid": "usdc",
+        "address": "0x01C5C0122039549AD1493B8220cABEdD739BC44E",
+        "symbol": "USDC",
+        "decimals": 6,
+        "nativeRate": "666666666666666666",
+        "isNative": false
+      },
+      {
+        "uid": "usdm",
+        "address": "0xdE9e4C3ce781b4bA68120d6261cbad65ce0aB00b",
+        "symbol": "USDm",
+        "decimals": 18,
+        "nativeRate": "17494512846045837722",
+        "isNative": false
+      },
+      {
+        "uid": "usdt",
+        "address": "0xd077A400968890Eacc75cdc901F0356c943e4fDb",
+        "symbol": "USD₮",
+        "decimals": 6,
+        "nativeRate": "666666666666666666",
+        "isNative": false
+      }
+    ],
+    "rateTtl": 300
+  },
+  "grantQuote": {
+    "lines": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "payer": "0x339AFf03f228558233803ceD773712814c627673",
+        "feeToken": "0x0000000000000000000000000000000000000000",
+        "value": "398938388680594692",
+        "needed": "1040831328687013655",
+        "neededFromRelay": false,
+        "legs": [
+          {
+            "chainId": 11142220,
+            "combinedGas": "4136096"
+          }
+        ],
+        "charges": [
+          {
+            "chainId": 11142220,
+            "feeToken": "0x0000000000000000000000000000000000000000",
+            "fee": "641892940006418963",
+            "feeTokenDeficit": "0"
+          }
+        ],
+        "fee": "641892940006418963",
+        "needs": [
+          {
+            "chainId": 11142220,
+            "token": "0x0000000000000000000000000000000000000000",
+            "amount": "1040831328687013655",
+            "fromRelay": false
+          }
+        ]
+      }
+    ],
+    "balances": [
+      {
+        "chainId": 11142220,
+        "address": "0x339AFf03f228558233803ceD773712814c627673",
+        "token": "0x0000000000000000000000000000000000000000",
+        "symbol": "S-CELO",
+        "decimals": 18,
+        "balance": "3000000000000000000",
+        "needed": "1040831328687013655",
+        "sufficient": true
+      }
+    ],
+    "complete": true
+  },
+  "grant": {
+    "status": "granted",
+    "tx": "0x9b7e37f8659b9086eada5ec98e66e06821808fcb2d453fb005cd3e9268506267",
+    "legs": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x9b7e37f8659b9086eada5ec98e66e06821808fcb2d453fb005cd3e9268506267",
+        "blockNumber": "43069045"
+      },
+      {
+        "chainId": 11142220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x9b7e37f8659b9086eada5ec98e66e06821808fcb2d453fb005cd3e9268506267",
+        "blockNumber": "43069045"
+      }
+    ]
+  },
+  "execute": {
+    "error": "The relay reported this transaction FAILED (status code 300) with no receipt on any chain, so it never reached a block: it was refused before being broadcast, not reverted on chain. Bundle 0xaf57102669abdd20fc1fac05a9df222fc2d362c1b04e96a5289bfadb27b98da6 on chain 11142220, nonce 73039478911183786431721701664617487005891405928253985221015501003452206546944 — counter 0 on lane 0xa17ae14c3423c9115a0640e4d697bf62eddda2abd169c272. If the counter is ahead of what `getNonce` reports for that lane, the account never reached this nonce and the intent was dropped for it; the SDK has already discarded its view of the lane, so retrying re-reads the chain."
+  },
+  "revoke": {
+    "keyId": "0xe85a8d49975a4edee6dfa9b28131b81f4144c114ae1378e7ba9c425bc11b6a57",
+    "status": "revoked",
+    "legs": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x93805ed3603e95752188bf7140aee1641d1f46dbc8dd323357bc91e99bbefb3f",
+        "blockNumber": "43069069"
+      },
+      {
+        "chainId": 11142220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x93805ed3603e95752188bf7140aee1641d1f46dbc8dd323357bc91e99bbefb3f",
+        "blockNumber": "43069069"
+      }
+    ],
+    "cacheSync": {},
+    "transactionHash": "0x93805ed3603e95752188bf7140aee1641d1f46dbc8dd323357bc91e99bbefb3f",
+    "statusCode": 200,
+    "callsId": "0xf5e408d111dce01fa03b219f6ad384c8724ad9ff63e6be7bb7d6c1a7963e8f47"
+  },
+  "balancesAfter": {
+    "celoWei": "2161258737555161234"
+  },
+  "grant2": {
+    "status": "granted",
+    "tx": "0xef77cf75e7e0cf5e58545d037d2769818cea1ad3f8abbeb72f8e9b13a697bc26",
+    "legs": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0xef77cf75e7e0cf5e58545d037d2769818cea1ad3f8abbeb72f8e9b13a697bc26",
+        "blockNumber": "43069146"
+      },
+      {
+        "chainId": 11142220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0xef77cf75e7e0cf5e58545d037d2769818cea1ad3f8abbeb72f8e9b13a697bc26",
+        "blockNumber": "43069146"
+      }
+    ]
+  },
+  "execute2": {
+    "error": "The relay reported this transaction FAILED (status code 300) with no receipt on any chain, so it never reached a block: it was refused before being broadcast, not reverted on chain. Bundle 0x926b6714179351221acf206395679f07c7591bb2820e75b1a653858c3eff692b on chain 11142220, nonce 73039108518382477105155541743910001913829642541255549238213031780138665115648 — counter 0 on lane 0xa17aaba19233d14b941a2ca93182990fbf87e54ea423e8fe. If the counter is ahead of what `getNonce` reports for that lane, the account never reached this nonce and the intent was dropped for it; the SDK has already discarded its view of the lane, so retrying re-reads the chain."
+  },
+  "execute2BalanceDeltaWei": "0",
+  "revoke2": {
+    "keyId": "0x19cf11aa269046dfc20435caeef3c4fe8af1968ce076d5a7b50271a5eafc77a0",
+    "status": "revoked",
+    "legs": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x982cccd90a33d700ada298c8884f448ad74f36cda09d512dee6d5ccaf8964499",
+        "blockNumber": "43069233"
+      },
+      {
+        "chainId": 11142220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x982cccd90a33d700ada298c8884f448ad74f36cda09d512dee6d5ccaf8964499",
+        "blockNumber": "43069233"
+      }
+    ],
+    "cacheSync": {},
+    "transactionHash": "0x982cccd90a33d700ada298c8884f448ad74f36cda09d512dee6d5ccaf8964499",
+    "statusCode": 200,
+    "callsId": "0xca1fbf25faf7e12f2db7491bf9e11ae3d16f28652dc0bec4a930beca510856cf"
+  },
+  "balancesAfter2": {
+    "celoWei": "1557117926329662348"
+  },
+  "grant3": {
+    "status": "granted",
+    "tx": "0x122f4d26891f9a12da32f0f8bc338b69c2f72b8468c81817927cc64f30f732bc",
+    "legs": [
+      {
+        "chainId": 11142220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x122f4d26891f9a12da32f0f8bc338b69c2f72b8468c81817927cc64f30f732bc",
+        "blockNumber": "43069436"
+      },
+      {
+        "chainId": 11142220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x122f4d26891f9a12da32f0f8bc338b69c2f72b8468c81817927cc64f30f732bc",
+        "blockNumber": "43069436"
+      }
+    ]
+  },
+  "execute3": {
+    "callsId": "0x5a905221c2e47a81b23f46bbe11d12577d899b0cb9df721e80c008fde22752af",
+    "status": "CONFIRMED",
+    "feeToken": "0x0000000000000000000000000000000000000000",
+    "statusCode": 200,
+    "transactionHash": "0xaeed0f2a9feb82a5fedb5544e90cc4a14a99dc9e13f89e5d01379be68f2ac101"
+  },
+  "revoke3": {
+    "error": "Session revoke did not confirm on chain 11142220 (account leg on chain 11142220: Quote has asset deficits and is expected to fail. Add funds and try again.). Calling revokeSession again is safe: it only acts on what is still pending."
+  },
+  "balancesAfter3": {
+    "celoWei": "341127743878536100"
+  },
+  "faucetTopup": {
+    "status": "Done",
+    "beneficiary": "0x339AFf03f228558233803ceD773712814c627673",
+    "txHash": "0xcdb251d7e8f62354500bb5b4420a4af5f2549a0bc4e8c806e0ba868d0e0891d6"
+  },
+  "revokeCleanup": [
+    {
+      "keyId": "0x3220a2519c5cac59c5b21252a2493cad808480da1f2976a07ecbd6d03993ebb7",
+      "result": {
+        "keyId": "0x3220a2519c5cac59c5b21252a2493cad808480da1f2976a07ecbd6d03993ebb7",
+        "status": "revoked",
+        "legs": [
+          {
+            "chainId": 11142220,
+            "kind": "account",
+            "status": "CONFIRMED",
+            "transactionHash": "0xca470f82c0b27df84da2891f03c202b9a5201cacf72940ec6d2d7f5bb6a5ec39",
+            "blockNumber": "43069685"
+          },
+          {
+            "chainId": 11142220,
+            "kind": "registry",
+            "status": "CONFIRMED",
+            "via": "bundled",
+            "transactionHash": "0xca470f82c0b27df84da2891f03c202b9a5201cacf72940ec6d2d7f5bb6a5ec39",
+            "blockNumber": "43069685"
+          }
+        ],
+        "cacheSync": {},
+        "transactionHash": "0xca470f82c0b27df84da2891f03c202b9a5201cacf72940ec6d2d7f5bb6a5ec39",
+        "statusCode": 200,
+        "callsId": "0x4f209cf2e46e725fe6cffe979f92f750f3e744e4d9ccbc6ce8aa70c4781d0fdf"
+      }
+    }
+  ],
+  "balancesFinal": {
+    "celoWei": "3162358283875556609"
+  }
+}
