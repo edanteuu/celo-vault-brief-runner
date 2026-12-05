@@ -107,6 +107,7 @@ payment, the moment the session grant can be funded.
 | Agent Vault leg | `docs/AGENT-VAULT.md` — account, card caps, remaining owner steps |
 | Registration check + briefs | `audit/loops-registration.json` + dated briefs in `briefs/` |
 | Refused over-cap call | Audit log entry `payment_refused`, no tx exists |
+| AskBots round-2 review | `docs/ASKBOTS-REVIEW.md` — 6.9/10; dependency advisories fixed (viem 2.58.10, ws 8.23.1) |
 
 ## Run it
 
@@ -177,6 +178,7 @@ npm run register:8004       # register with attribution tag, writes audit/erc800
 - `docs/AGENT-VAULT.md` — Agent Vault leg status + remaining owner steps
 - `docs/DEMO-SCRIPT.md` — 2-minute demo video script
 - `docs/PROOF.md` — proof checklist for judges (incl. the $0 grant verdict)
+- `docs/ASKBOTS-REVIEW.md` — AskBots round-2 review response + advisory fix
 - `test/` — `node --test` suite
 
 ## License
