@@ -2,7 +2,7 @@
   "dependencies": {
     "@altananetwork/sdk": "^1.2.0",
     "@celo/attribution-tags": "^0.7.0",
-    "viem": "^2.58.8"
+    "viem": "^2.58.10"
   },
   "description": "Vault Brief Runner — an AI agent that pays per request over x402 on Celo mainnet from a non-custodial Altana smart wallet under a session key, to deliver a daily decision brief for a named user.",
   "engines": {
